@@ -116,13 +116,13 @@ class CarCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
-                            car.isAvailable ? 'Tersedia' : 'Tidak',
+                            car.isAvailable ? 'Tersedia' : 'Tidak Tersedia',
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 10,
                               color: car.isAvailable
                                   ? Colors.green.shade700
                                   : Colors.red.shade700,
-                              fontWeight: FontWeight.w500,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                         ),

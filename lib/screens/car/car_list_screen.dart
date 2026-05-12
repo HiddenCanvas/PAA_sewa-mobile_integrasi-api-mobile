@@ -6,6 +6,9 @@ import 'package:integrasi_api_mobile/widgets/loading_indicator.dart';
 import 'package:integrasi_api_mobile/screens/car/car_form_screen.dart';
 import 'package:integrasi_api_mobile/services/auth_service.dart';
 import 'package:integrasi_api_mobile/screens/auth/login_screen.dart';
+import 'package:integrasi_api_mobile/screens/booking/booking_list_screen.dart';
+import 'package:integrasi_api_mobile/screens/payment/payment_list_screen.dart';
+import 'package:integrasi_api_mobile/screens/booking/booking_form_screen.dart';
 
 class CarListScreen extends StatefulWidget {
   const CarListScreen({super.key});
@@ -148,10 +151,26 @@ class _CarListScreenState extends State<CarListScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Car Rental Admin'),
+        title: Text(_role == 'admin' ? 'Car Rental Admin' : 'Sewa Mobil'),
         backgroundColor: const Color(0xFF1A1A2E),
         foregroundColor: Colors.white,
         actions: [
+          IconButton(
+            icon: const Icon(Icons.receipt_long),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const BookingListScreen()),
+            ),
+            tooltip: 'Pesanan',
+          ),
+          IconButton(
+            icon: const Icon(Icons.payment),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const PaymentListScreen()),
+            ),
+            tooltip: 'Pembayaran',
+          ),
           IconButton(
             icon: const Icon(Icons.logout),
             onPressed: _logout,
@@ -194,6 +213,23 @@ class _CarListScreenState extends State<CarListScreen> {
                                 final car = _cars[index];
                                 return CarCard(
                                   car: car,
+                                  onTap: _role == 'user' ? () async {
+                                    if (car.isAvailable) {
+                                      final result = await Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) => BookingFormScreen(car: car),
+                                        ),
+                                      );
+                                      if (result == true) {
+                                        _fetchCars();
+                                      }
+                                    } else {
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        const SnackBar(content: Text('Mobil ini sedang tidak tersedia')),
+                                      );
+                                    }
+                                  } : null,
                                   onEdit: _role == 'admin' ? () async {
                                     final result = await Navigator.push(
                                       context,

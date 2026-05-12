@@ -274,17 +274,39 @@ class _CarFormScreenState extends State<CarFormScreen> {
                   }),
                   
                   const SizedBox(height: 8),
-                  SwitchListTile(
-                    title: const Text('Ketersediaan'),
-                    subtitle: Text(_isAvailable ? 'Mobil tersedia disewa' : 'Mobil sedang tidak tersedia'),
-                    value: _isAvailable,
-                    activeColor: Colors.green,
-                    contentPadding: EdgeInsets.zero,
-                    onChanged: (bool value) {
-                      setState(() {
-                        _isAvailable = value;
-                      });
-                    },
+                  Container(
+                    decoration: BoxDecoration(
+                      color: _isAvailable ? Colors.green.shade50 : Colors.red.shade50,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: _isAvailable ? Colors.green.shade200 : Colors.red.shade200,
+                      ),
+                    ),
+                    child: SwitchListTile(
+                      title: Text(
+                        'Status Ketersediaan',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: _isAvailable ? Colors.green.shade900 : Colors.red.shade900,
+                        ),
+                      ),
+                      subtitle: Text(
+                        _isAvailable 
+                            ? 'Mobil AKTIF dan dapat disewa oleh pelanggan' 
+                            : 'Mobil NONAKTIF dan tidak tersedia untuk disewa',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: _isAvailable ? Colors.green.shade700 : Colors.red.shade700,
+                        ),
+                      ),
+                      value: _isAvailable,
+                      activeColor: Colors.green,
+                      onChanged: (bool value) {
+                        setState(() {
+                          _isAvailable = value;
+                        });
+                      },
+                    ),
                   ),
                   const SizedBox(height: 16),
                   

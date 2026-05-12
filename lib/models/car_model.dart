@@ -64,7 +64,14 @@ class CarModel {
       features: json['features'] != null
           ? List<String>.from(json['features'])
           : [],
-      isAvailable: json['isAvailable'] as bool? ?? true,
+      isAvailable: (json['isAvailable'] == true ||
+              json['isAvailable'] == 1 ||
+              json['isAvailable'] == 'true' ||
+              json['isAvailable'] == '1') ||
+          (json['is_available'] == true ||
+              json['is_available'] == 1 ||
+              json['is_available'] == 'true' ||
+              json['is_available'] == '1'),
       location: json['location'] as String?,
       rating: (json['rating'] as num?)?.toDouble(),
       totalReviews: json['totalReviews'] as int?,
@@ -73,27 +80,24 @@ class CarModel {
   }
 
   Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{
+    return {
       'name': name,
       'brand': brand,
+      'model': model,
       'type': type,
       'year': year,
       'licensePlate': licensePlate,
+      'color': color,
       'pricePerDay': pricePerDay,
       'seats': seats,
       'transmission': transmission,
       'fuel': fuel,
+      'mileage': mileage,
+      'images': images,
+      'features': features,
       'isAvailable': isAvailable,
+      'location': location,
+      'description': description,
     };
-
-    if (model != null) map['model'] = model;
-    if (color != null) map['color'] = color;
-    if (mileage != null) map['mileage'] = mileage;
-    if (images.isNotEmpty) map['images'] = images;
-    if (features.isNotEmpty) map['features'] = features;
-    if (location != null) map['location'] = location;
-    if (description != null) map['description'] = description;
-
-    return map;
   }
 }
